@@ -1,0 +1,26 @@
+<h1><%= category.name %></h1>
+
+<p><%= category.description %></p>
+
+<a href="/categories/<%= category.id %>/edit">Edit Category</a>
+
+<form action="/categories/<%= category.id %>/delete" method="POST">
+  <button type="submit">Delete Category</button>
+</form>
+
+<h2>Products</h2>
+
+<% if (products.length === 0) { %>
+  <p>No products in this category.</p>
+<% } else { %>
+  <% products.forEach(p => { %>
+    <div>
+      <h4>
+        <a href="/products/<%= p.id %>"><%= p.name %></a>
+      </h4>
+      <p>Price: $<%= p.price %></p>
+    </div>
+  <% }) %>
+<% } %>
+
+<a href="/categories">Back to Categories</a>

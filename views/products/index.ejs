@@ -1,0 +1,14 @@
+<h1>Products</h1>
+
+<a href="/products/new">Add Product</a>
+
+<% products.forEach(p => { %>
+  <div>
+    <h3>
+      <a href="/products/<%= p.id %>"><%= p.name %></a>
+    </h3>
+    <p><%= p.description %></p>
+  </div>
+<% }) %>
+
+<a href="/categories">View Categories</a>
